@@ -136,7 +136,7 @@ int main() {
             net.itemsToDestroy.clear(); 
 
             // ------------------------------------------------------------------
-            // ซิงค์ร่างเพื่อน
+            // ซิงค์ร่าง
             // ------------------------------------------------------------------
             game.player2.isAlive = net.otherPlayer.isAlive;
             game.player2.x = net.otherPlayer.x;

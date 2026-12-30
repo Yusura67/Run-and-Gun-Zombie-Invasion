@@ -327,21 +327,21 @@ void Game::UpdateBullets() {
 void Game::UpdateEnemies() {
     Rectangle playerRect = { player.x, player.y, player.width, player.height };
     
-    // เช็คว่าชนเส้นชัย และต้องยังไม่เข้าสถานะ VICTORY
+    // เช็คว่าชนเส้นชัย และต้องยังไม่เข้าสถานะ VICTORY ป้องกันวิดีโอรันซ้ำ
     if (CheckCollisionRecs(playerRect, goal) && currentState != GameState::VICTORY) {
         
-        // หยุดเพลงที่กำลังเล่นอยู่
+        // หยุดเพลงเกมที่กำลังเล่นอยู่
         StopMusicStream(assets.finalBossMusic);
         StopMusicStream(assets.gameplayMusic);
         
-        // เช็คว่าเปิด Fullscreen อยู่ไหม ถ้าเปิดอยู่ให้พักจอไว้ก่อน  Media Player)
+        // เช็คว่าเปิด Fullscreen อยู่ไหม ถ้าเปิดอยู่ให้พักจอไว้ก่อนr
         bool wasFullscreen = IsWindowFullscreen(); 
         if (wasFullscreen) ToggleFullscreen(); 
 
-        // รันวิดีโอฉากจบ ระบบแช่แข็งเกมเพลย์จนกว่าวิดีโอจะปิด
+        // รันวิดีโอฉากจบ ระบบแช่แข็งเกมเพลย์
         system("start /wait wmplayer \"%CD%\\assets\\ending.mp4\" /fullscreen /close");
         
-        // คืนค่าจอ Fullscreen ถ้าผู้เล่นเปิดจอเต็มไว้
+        // คืนค่าจอ Fullscreen ถ้าเปิดไว้
         if (wasFullscreen) ToggleFullscreen(); 
 
         // เปลี่ยนหน้าจอเข้าสู่ UI สรุปคะแนน

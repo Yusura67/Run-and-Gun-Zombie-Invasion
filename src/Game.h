@@ -154,7 +154,7 @@ private:
             float frameWidth = (float)tex.width / 8.0f;
             float frameHeight = (float)tex.height;
 
-            // เลื่อนกรอบ srcRec ไปตามเฟรมปัจจุบัน (Y อยู่ที่ 0 เสมอเพราะแถวเดียว)
+            // เลื่อนกรอบ srcRec ไปตามเฟรมปัจจุบัน
             Rectangle srcRec = { currentFrame * frameWidth, 0, frameWidth, frameHeight };
 
             // ตั้งค่าขนาดระเบิดในเกม
@@ -197,7 +197,7 @@ private:
             Rectangle srcRec = { 0, 0, (float)tex.width, (float)tex.height };
             if (!facingRight) srcRec.width = -srcRec.width; 
 
-            float scale = 1.5f; // ปรับขนาดความอลังการของเลือดได้ตามชอบ
+            float scale = 1.5f; // ปรับขนาดความอลังการของเลือด
             Rectangle destRec = { x, y, tex.width * scale, tex.height * scale };
             Vector2 origin = { (tex.width * scale) / 2.0f, (tex.height * scale) / 2.0f };
 
@@ -218,8 +218,8 @@ private:
     // =========================================================
     // ค่าคงที่ของฟิสิกส์ระบบเกม (Constants)
     // =========================================================
-    const int screenWidth = 1280;
-    const int screenHeight = 720;
+    const int screenWidth = 1600;
+    const int screenHeight = 900;
     const float gravity = 0.5f;
     const float jumpForce = -10.0f;
 

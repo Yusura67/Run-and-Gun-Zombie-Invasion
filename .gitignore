@@ -1,32 +1,26 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
+# Build outputs
+build/
+*.exe
 *.o
 *.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
+*.pdb
+*.ilk
 *.out
-*.app
+
+# Archives / backups
+*.rar
+*.zip
+*.7z
+
+# Editor & OS files
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs / temporary files
+*.log
+*.tmp
+
+# Personal / private assets
+assets/profile.png
