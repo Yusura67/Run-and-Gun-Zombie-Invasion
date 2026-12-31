@@ -24,7 +24,7 @@ void Game::UpdateStory() {
 
 
 void Game::DrawStory() {
-    uiManager.DrawStory(storyTex, assets.zombieIdleSheet);
+    uiManager.DrawStory(assets.storyTex, assets.zombieIdleSheet);
 }
 
 
