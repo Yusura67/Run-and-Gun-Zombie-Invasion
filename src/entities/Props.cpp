@@ -1,5 +1,5 @@
 // Props.cpp
-#include "Props.h"
+#include "entities/Props.h"
 #include "core/AssetManager.h"
 #include <cmath>
 
@@ -153,7 +153,7 @@ void Crate::Update() {
     }
 }
 
-void Crate::Draw(AssetManager& assets) {
+void Crate::Draw(const AssetManager& assets) const {
     if (!active) return;
     
     // 1. สถานะกล่องปกติ (ยังไม่แตก)
@@ -247,7 +247,7 @@ void Item::Update() {
     }
 }
 
-void Item::Draw(AssetManager& assets) {
+void Item::Draw(const AssetManager& assets) const {
     if (!active) return; // ถ้าไอเทมไม่ active ไม่ต้องวาด
     
     // เอฟเฟกต์กระพริบเมื่อไอเทมใกล้หมดเวลา (Blinking Effect)
@@ -288,7 +288,7 @@ void Item::Draw(AssetManager& assets) {
     }
 }
 
-void Bullet::Draw(AssetManager& assets) {
+void Bullet::Draw(const AssetManager& assets) const {
     if (!active) return;
 
     Texture2D tex;

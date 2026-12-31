@@ -1,7 +1,7 @@
 // Enemy.cpp
-#include "Enemy.h"
-#include "Player.h"
-#include "Props.h"
+#include "entities/Enemy.h"
+#include "entities/Player.h"
+#include "entities/Props.h"
 #include <cmath>
 
 // กำหนดค่าเริ่มต้นให้ซอมบี้เมื่อถูกเสกออกมา
@@ -24,10 +24,10 @@ Enemy::Enemy(float startX, float startY, float moveSpeed) {
     stateTimer = 0;
 }
 
-void Enemy::Draw(AssetManager& assets) {
+void Enemy::Draw(const AssetManager& assets) const {
     if (!active) return;
 
-    Texture2D* currentTex = &assets.zombieWalkSheet;
+    const Texture2D* currentTex = &assets.zombieWalkSheet;
     int totalFrames = 10; 
     
     if (state == ZombieState::IDLE) { currentTex = &assets.zombieIdleSheet; totalFrames = 6; }

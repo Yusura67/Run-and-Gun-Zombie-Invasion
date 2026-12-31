@@ -3,66 +3,69 @@
 #include <raylib.h>
 #include "core/AssetManager.h"
 
-class AssetManager;
-
-// คลาสกระสุนปืน
 class Bullet {
 public:
-    float x, y, width, height;
-    float speedX, speedY;
-    bool active;
-    int type;
+    float x = 0.0f;
+    float y = 0.0f;
+    float width = 0.0f;
+    float height = 0.0f;
+    float speedX = 0.0f;
+    float speedY = 0.0f;
+    bool active = false;
+    int type = 0;
 
-    float angle;      // องศาการหันหน้าของหัวกระสุน
-    int currentFrame; // เฟรมปัจจุบัน
-    int frameCounter; // ตัวนับเวลา
-    bool isHit;
+    float angle = 0.0f;
+    int currentFrame = 0;
+    int frameCounter = 0;
+    bool isHit = false;
+    bool isEnemyBullet = false;
 
-    bool isEnemyBullet;
-    
     Bullet(float startX, float startY, float dx, float dy, int bulletType, bool enemyBullet = false);
 
-    void Update(); 
-    void Hit(); 
-    void Draw(AssetManager& assets);
+    void Update();
+    void Hit();
+    void Draw(const AssetManager& assets) const;
 };
 
-// คลาสถังไม้
 class Crate {
 public:
-    float x, y, width, height;
-    int hp;
-    bool active;
-    
-    // ตัวแปรระบบแอนิเมชันที่เพิ่มเข้ามาใหม่
-    bool isBroken;       // สถานะว่ากล่องแตกแล้วหรือยัง
-    int hitFlashTimer;   // เวลาในการกระพริบสีแดงตอนโดนยิง
-    int brokenTimer;     // เวลาในการให้เศษกล่องค่อยๆ จางหายไป
-    int expFrame;        // เฟรมแอนิเมชันระเบิด (0-4)
-    int expTimer;        // ตัวหน่วงเวลาให้ระเบิดเล่นช้าลง
-    float offsetTopY;    // ให้เศษชิ้นบนลอยขึ้น
-    float offsetBottomY; // ให้เศษชิ้นล่างร่วงลง
+    float x = 0.0f;
+    float y = 0.0f;
+    float width = 0.0f;
+    float height = 0.0f;
+    int hp = 0;
+    bool active = false;
+
+    // Break animation state
+    bool isBroken = false;
+    int hitFlashTimer = 0;
+    int brokenTimer = 0;
+    int expFrame = 0;
+    int expTimer = 0;
+    float offsetTopY = 0.0f;
+    float offsetBottomY = 0.0f;
 
     Crate(float startX, float startY);
-    void Update(); // เพิ่มฟังก์ชันอัปเดตแอนิเมชัน
-    void Draw(AssetManager& assets);
-
+    void Update();
+    void Draw(const AssetManager& assets) const;
     Rectangle GetHitbox() const;
 };
 
-// คลาสไอเทมดรอป
 class Item {
 public:
-    int id;
-    float x, y, width, height;
-    int type; // 0 = สมบัติ, 1 = กระสุน, 2 = ยา
-    bool active;
-    int lifeTimer;
+    int id = 0;
+    float x = 0.0f;
+    float y = 0.0f;
+    float width = 0.0f;
+    float height = 0.0f;
+    int type = 0; // 0 = coin, 1 = ammo, 2 = medkit
+    bool active = false;
+    int lifeTimer = 0;
 
-    int currentFrame;
-    int frameCounter;
-    
+    int currentFrame = 0;
+    int frameCounter = 0;
+
     Item(float startX, float startY, int itemType);
     void Update();
-    void Draw(AssetManager& assets);
+    void Draw(const AssetManager& assets) const;
 };

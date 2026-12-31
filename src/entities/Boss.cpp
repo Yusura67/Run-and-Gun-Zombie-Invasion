@@ -1,5 +1,5 @@
 // Boss.cpp
-#include "Boss.h"
+#include "entities/Boss.h"
 
 // กำหนดค่าเริ่มต้นของบอส
 Boss::Boss() {
@@ -20,7 +20,7 @@ Boss::Boss() {
     isEnraged = false;
 }
 
-void Boss::Draw(AssetManager& assets, bool isPhase2Cutscene, int cutsceneTimer) {
+void Boss::Draw(const AssetManager& assets, bool isPhase2Cutscene, int cutsceneTimer) const {
     Texture2D tex = {0};
     
     // เลือก Texture ตามสถานะของบอส

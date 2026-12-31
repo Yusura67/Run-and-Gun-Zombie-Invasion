@@ -1,5 +1,5 @@
 // FlyingDemon.cpp
-#include "FlyingDemon.h"
+#include "entities/FlyingDemon.h"
 #include <cmath>
 
 FlyingDemon::FlyingDemon(float startX, float startY) {
@@ -125,10 +125,10 @@ void FlyingDemon::Update(Player& player, std::vector<Bullet>& bullets, AssetMana
     }
 }
 
-void FlyingDemon::Draw(AssetManager& assets) {
+void FlyingDemon::Draw(const AssetManager& assets) const {
     if (!active) return;
 
-    Texture2D* currentTex = &assets.fdFlyingTex;
+    const Texture2D* currentTex = &assets.fdFlyingTex;
     int totalFrames = 4;
     
     if (state == DemonState::IDLE) { currentTex = &assets.fdIdleTex; totalFrames = 4; }

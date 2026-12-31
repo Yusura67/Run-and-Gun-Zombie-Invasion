@@ -3,7 +3,6 @@
 #include <raylib.h>
 #include "core/AssetManager.h"
 
-// สถานะต่างๆ ของบอส
 enum class BossState {
     IDLE,
     WALK,
@@ -15,29 +14,28 @@ enum class BossState {
 
 class Boss {
 public:
-    float x, y;
-    float width, height;
-    float speed;
-    float velocityY;
-    
-    int hp, maxHp;
-    bool active;
-    bool facingRight;
-    BossState state;
+    float x = 0.0f;
+    float y = 0.0f;
+    float width = 0.0f;
+    float height = 0.0f;
+    float speed = 0.0f;
+    float velocityY = 0.0f;
 
-    // ระบบแอนิเมชัน
-    int currentFrame;
-    int frameCounter;
+    int hp = 0;
+    int maxHp = 0;
+    bool active = false;
+    bool facingRight = false;
+    BossState state = BossState::IDLE;
 
-    // ระบบต่อสู้
-    int attackCooldownTimer;
-    int stateTimer;
+    // Animation state
+    int currentFrame = 0;
+    int frameCounter = 0;
 
-    bool isEnraged;
+    // Combat state
+    int attackCooldownTimer = 0;
+    int stateTimer = 0;
+    bool isEnraged = false;
 
-    // ประกาศ Constructor
-    Boss(); 
-    
-    // ฟังก์ชันวาดบอส
-    void Draw(AssetManager& assets, bool isPhase2Cutscene, int cutsceneTimer);
+    Boss();
+    void Draw(const AssetManager& assets, bool isPhase2Cutscene, int cutsceneTimer) const;
 };

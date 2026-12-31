@@ -1,5 +1,5 @@
 // Player.cpp
-#include "Player.h"
+#include "entities/Player.h"
 #include <cmath>
 
 void Player::Reset() {
@@ -65,7 +65,7 @@ void Player::Reset() {
     deathCause = "";
 }
 
-void Player::Draw(AssetManager& assets) {
+void Player::Draw(const AssetManager& assets) const {
     if (!isAlive) return;
 
     float centerX = x + width / 2.0f;
