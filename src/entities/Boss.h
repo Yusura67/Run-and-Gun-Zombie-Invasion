@@ -1,7 +1,7 @@
 // Boss.h
 #pragma once
-#include "../include/raylib.h"
-#include "AssetManager.h"
+#include <raylib.h>
+#include "core/AssetManager.h"
 
 // สถานะต่างๆ ของบอส
 enum class BossState {

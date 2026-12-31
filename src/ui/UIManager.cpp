@@ -43,9 +43,6 @@ void UIManager::DrawMenu() {
     DrawText("CREDITS", btnX + 50, btnY + 15, 20, WHITE);
 }
 
-// UIManager.cpp (เวอร์ชันปรับปรุงชุดที่ 2: Upgraded Game Over & Clean Tutorial)
-#include "UIManager.h"
-
 void UIManager::DrawHUD(const Player& player) {
     float scale = (float)GetScreenWidth() / 1280.0f;
 

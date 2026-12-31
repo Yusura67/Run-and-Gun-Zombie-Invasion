@@ -1,7 +1,7 @@
 // Props.h
 #pragma once
-#include "../include/raylib.h"
-#include "AssetManager.h"
+#include <raylib.h>
+#include "core/AssetManager.h"
 
 class AssetManager;
 

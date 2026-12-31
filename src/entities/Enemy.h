@@ -1,7 +1,7 @@
 // Enemy.h
 #pragma once
-#include "../include/raylib.h"
-#include "AssetManager.h"
+#include <raylib.h>
+#include "core/AssetManager.h"
 
 class Player;
 class Item;

@@ -1,8 +1,8 @@
 // Player.h
 #pragma once
-#include "../include/raylib.h"
-#include "AssetManager.h"
-#include "Props.h"
+#include <raylib.h>
+#include "core/AssetManager.h"
+#include "entities/Props.h"
 #include <string>
 
 class Player {

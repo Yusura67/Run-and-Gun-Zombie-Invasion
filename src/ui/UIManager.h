@@ -1,7 +1,7 @@
 // UIManager.h
 #pragma once
-#include "../include/raylib.h"
-#include "Player.h"
+#include <raylib.h>
+#include "entities/Player.h"
 
 class UIManager {
 public:

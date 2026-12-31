@@ -1,6 +1,6 @@
 // Props.cpp
 #include "Props.h"
-#include "AssetManager.h"
+#include "core/AssetManager.h"
 #include <cmath>
 
 // สร้างกระสุน

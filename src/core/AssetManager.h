@@ -1,7 +1,7 @@
 // AssetManager.h
 #pragma once
 #include <vector>
-#include "../include/raylib.h"
+#include <raylib.h>
 
 class AssetManager {
 public:

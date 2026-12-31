@@ -1,9 +1,9 @@
 // FlyingDemon.h
 #pragma once
-#include "../include/raylib.h"
-#include "AssetManager.h"
-#include "Player.h"
-#include "Props.h"
+#include <raylib.h>
+#include "core/AssetManager.h"
+#include "entities/Player.h"
+#include "entities/Props.h"
 #include <vector>
 
 enum class DemonState { IDLE, FLYING, ATTACK, HURT, DEAD };

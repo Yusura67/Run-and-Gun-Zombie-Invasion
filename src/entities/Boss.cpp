@@ -37,7 +37,7 @@ void Boss::Draw(AssetManager& assets, bool isPhase2Cutscene, int cutsceneTimer) 
         }
         
         if (drawFrame < 0) drawFrame = 0;
-        if (drawFrame >= assets.bossDeathTex.size()) drawFrame = assets.bossDeathTex.size() - 1;
+        if (drawFrame >= (int)assets.bossDeathTex.size()) drawFrame = (int)assets.bossDeathTex.size() - 1;
         
         tex = assets.bossDeathTex[drawFrame];
     }
