@@ -2,7 +2,7 @@
 > **Project Status: Finished Production**
 > Repository นี้สร้างขึ้นเพื่อรวบรวมและจัดเก็บซอร์สโค้ดของโปรเจกต์ที่พัฒนาเสร็จสมบูรณ์แล้ว สำหรับใช้เป็นคลังผลงานส่วนตัว Portfolio Showcase
 
-# 🎮 [Run & Gun Zombie Invation]
+# 🎮 Run & Gun: Zombie Invasion
 ## 📖 ภาพรวม (Overview)
 เนื้อเรื่องย่อ : ณ วิทยาลัยเทคนิคจันทบุรี ธณพัชร สุขเลิศ ชื่อเล่น น็อต นักศึกษาชั้นปีสุดท้าย ต้องเผชิญกับเหตุการณ์ไม่คาดฝันเมื่อไวรัสฮันตา เกิดการกลายพันธุ์ครั้งใหญ่และแพร่ระบาดอย่างรวดเร็วโดยที่รัฐบาลรับมือไม่ทัน ทำให้นักศึกษาและผู้คนจำนวนมาก ทั่วทั้งทวีป รวมถึงประเทศไทย กลายเป็นซอมบี้
 ในระหว่างการหนีตายขึ้นไปยังดาดฟ้าของตึกอำนวยการ กฤษฎา ชายชม เพื่อนรักของน็อต พลาดท่าถูกฝูงซอมบี้รุมกัดจนติดเชื้อต่อหน้าต่อตา ด้วยความโศกเศร้าและสูญเสีย น็อตหนีเอาชีวิตรอดลงจากตึก และมุ่งหน้าไปยังห้องใต้ดินของตึกอิเล็กทรอนิกส์ ที่นั่นเขาได้สัมผัสกับขุมพลังงานลึกลับบางอย่างที่เปลี่ยนให้เขาก้าวข้ามความเป็นมนุษย์ ก้าวข้ามไปสู่พระเจ้า God Not ความแค้นที่เสียเพื่อนรักไปทำให้เขาถูกครอบงำด้วยความมืดมิด เขาตัดสินใจกวาดล้างมนุษยชาติเพื่อล้างแค้นให้กับโลกที่โหดร้าย โดยนำร่างของกฤษฎา เปลี่ยนให้กลายเป็นราชาจอมปีศาจ Demon King เพื่อเป็นแม่ทัพคอยควบคุมและขยายพันธุ์ฝูงผู้ติดเชื้อ เพื่อกวาดล้างมนุษยชาติให้สิ้นซาก
@@ -58,6 +58,28 @@
 ## 🧠 ตรรกะสำคัญหรือระบบเด่นในเกม (Key Features)
 
 *   **ระบบกราฟิกแบบ Custom:** ใช้ฟังก์ชันจาก `raylib.h` และ `rlgl.h` เพื่อจัดการการเรนเดอร์ภาพภายในเกมให้มีความลื่นไหล
-*   **ระบบ Multiplayer ** รองรับการเชื่อมต่อและเล่นร่วมกันผ่านระบบเครือข่าย โดยใช้ไลบรารี `enet` ในการรับส่งแพ็กเก็ตข้อมูลระหว่าง Client และ Server อย่างมีประสิทธิภาพ สามารถเล่นโดยการเปิดผ่าน LAN ได้เลย แต่เป็นเพียง BATA อาจมีบัค
+*   **ระบบ Multiplayer** รองรับการเชื่อมต่อและเล่นร่วมกันผ่านระบบเครือข่าย โดยใช้ไลบรารี `enet` ในการรับส่งแพ็กเก็ตข้อมูลระหว่าง Client และ Server อย่างมีประสิทธิภาพ สามารถเล่นโดยการเปิดผ่าน LAN ได้เลย (สถานะ BETA อาจมีบั๊กบางส่วน)
+
+---
+
+## 📁 โครงสร้างโปรเจกต์ (Project Structure)
+
+```text
+├── external/
+│   ├── enet/          # ENet networking library (include + src)
+│   └── raylib/        # Raylib headers & static library
+├── src/
+│   ├── main.cpp       # Entry point & main loop
+│   ├── core/          # Game loop, state switcher, AssetManager
+│   ├── effects/       # FloatingText, ExplosionEffect, BloodEffect
+│   ├── entities/      # Player, Enemy, Boss, FlyingDemon, Props
+│   ├── gameplay/      # BossSystem, CombatSystems, CutsceneSystem, WorldRenderer
+│   ├── network/       # NetworkManager, NetworkSync
+│   ├── states/        # Splash, Story, Menu, Lobby, Playing, Survival, Victory, Credits
+│   └── ui/            # UIManager
+├── assets/            # Sprites, audio, and video assets
+├── build.bat          # Quick MinGW UCRT64 build script
+└── CMakeLists.txt     # Cross-tool CMake build configuration
+```
 
 ---

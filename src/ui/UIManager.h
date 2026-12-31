@@ -1,22 +1,16 @@
 // UIManager.h
 #pragma once
 #include <raylib.h>
+#include <string>
 #include "entities/Player.h"
 
 class UIManager {
 public:
-    // ฟังก์ชันสำหรับวาดหน้าเมนูตอนเริ่มเกม
-    void DrawMenu();
-    void DrawHUD(const Player& player); 
-
-    // ฟังก์ชั่นสำหรับวาดหน้า Credit
-    void DrawCredits(Texture2D profileTex, Texture2D logoTex);
-    
-    // ฟังก์ชันวาดหน้าสรุปคะแนน
-    void DrawVictory(const Player& player);
-    void DrawLobby(std::string ipInput, bool typingIp);
-
-    // ฟังก์ชันสำหรับวาดหน้าจอพิเศษต่างๆ
-    void DrawSplash(int splashTimer, Texture2D splashLogoTex, Texture2D deptLogoTex);
-    void DrawStory(Texture2D storyTex, Texture2D zombieIdleSheet);
+    void DrawMenu() const;
+    void DrawHUD(const Player& player) const;
+    void DrawCredits(Texture2D profileTex, Texture2D logoTex) const;
+    void DrawVictory(const Player& player) const;
+    void DrawLobby(const std::string& ipInput, bool typingIp) const;
+    void DrawSplash(int splashTimer, Texture2D splashLogoTex, Texture2D deptLogoTex) const;
+    void DrawStory(Texture2D storyTex, Texture2D zombieIdleSheet) const;
 };
