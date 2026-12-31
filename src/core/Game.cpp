@@ -35,6 +35,8 @@ void Game::Reset() {
     platforms.clear();
     flyingDemons.clear();
     floatingTexts.clear();
+    explosions.clear();
+    bloodEffects.clear();
     enemies.clear();
     crates.clear();
 

@@ -4,114 +4,102 @@
 #include <string>
 #include "core/AssetManager.h"
 
-// =========================================================
-// ระบบเอฟเฟคตัวหนังสือลอย (Floating Text)
-// =========================================================
 struct FloatingText {
-    float x, y;
+    static constexpr int kFontSize = 24;
+    static constexpr int kShadowOffset = 2;
+
+    float x = 0.0f;
+    float y = 0.0f;
     std::string text;
-    Color color;
-    int lifeTimer;
-    int maxLife;
-    float speedY;
+    Color color = WHITE;
+    int lifeTimer = 0;
+    int maxLife = 0;
+    float speedY = 0.0f;
 
     void Update() {
-        y -= speedY; // ลอยขึ้นทีละนิด
-        lifeTimer--; // ลดเวลาลงเรื่อยๆ
+        y -= speedY;
+        lifeTimer--;
     }
 
     void Draw() const {
-        if (lifeTimer <= 0) return;
+        if (lifeTimer <= 0 || maxLife <= 0) return;
 
-        // คำนวณความจาง (Alpha) ตัวหนังสือจะค่อยๆ จางลงตอนใกล้หมดเวลา
-        float alpha = (float)lifeTimer / (float)maxLife;
-        Color drawColor = Fade(color, alpha);
-        Color shadowColor = Fade(BLACK, alpha);
-
-        // วาดเงาสีดำให้ตัวหนังสือ เพื่อให้อ่านง่ายเวลาฉากหลังสว่าง
-        DrawText(text.c_str(), (int)x + 2, (int)y + 2, 24, shadowColor);
-        // วาดตัวหนังสือจริง
-        DrawText(text.c_str(), (int)x, (int)y, 24, drawColor);
+        float alpha = static_cast<float>(lifeTimer) / static_cast<float>(maxLife);
+        DrawText(text.c_str(), static_cast<int>(x) + kShadowOffset, static_cast<int>(y) + kShadowOffset, kFontSize, Fade(BLACK, alpha));
+        DrawText(text.c_str(), static_cast<int>(x), static_cast<int>(y), kFontSize, Fade(color, alpha));
     }
 };
 
-// =========================================================
-// ระบบระเบิด (Explosion System)
-// =========================================================
 struct ExplosionEffect {
-    float x, y;
-    int currentFrame;   // เฟรมปัจจุบัน (0 ถึง 7)
-    int frameCounter;   // ตัวนับเวลาเล่นแอนิเมชัน
-    bool active;        // สถานะทำงาน
+    static constexpr int kFrameCount = 8;
+    static constexpr int kFrameDelay = 3;
+    static constexpr float kScale = 3.0f;
 
-    // ฟังก์ชันอัปเดตแอนิเมชัน
+    float x = 0.0f;
+    float y = 0.0f;
+    int currentFrame = 0;
+    int frameCounter = 0;
+    bool active = false;
+
     void Update() {
         if (!active) return;
 
         frameCounter++;
-        if (frameCounter >= 3) {
+        if (frameCounter >= kFrameDelay) {
             frameCounter = 0;
             currentFrame++;
-            if (currentFrame >= 8) {
+            if (currentFrame >= kFrameCount) {
                 active = false;
             }
         }
     }
 
-    void Draw(AssetManager& assets) const {
-        if (!active || currentFrame >= 8) return;
+    void Draw(const AssetManager& assets) const {
+        if (!active || currentFrame < 0 || currentFrame >= kFrameCount) return;
 
-        Texture2D tex = assets.explosionTex; // ดึงรูประเบิดมา
+        const Texture2D& tex = assets.explosionTex;
+        float frameWidth = static_cast<float>(tex.width) / static_cast<float>(kFrameCount);
+        float frameHeight = static_cast<float>(tex.height);
 
-        // คำนวณตัดแบ่ง 8 ช่องแนวนอน
-        float frameWidth = (float)tex.width / 8.0f;
-        float frameHeight = (float)tex.height;
+        Rectangle srcRec = { currentFrame * frameWidth, 0.0f, frameWidth, frameHeight };
+        Rectangle destRec = { x, y, frameWidth * kScale, frameHeight * kScale };
+        Vector2 origin = { (frameWidth * kScale) / 2.0f, (frameHeight * kScale) / 2.0f };
 
-        // เลื่อนกรอบ srcRec ไปตามเฟรมปัจจุบัน
-        Rectangle srcRec = { currentFrame * frameWidth, 0, frameWidth, frameHeight };
-
-        // ตั้งค่าขนาดระเบิดในเกม
-        float scale = 3.0f; // ขนาดความใหญ่ของ effect ระเบิด
-        Rectangle destRec = { x, y, frameWidth * scale, frameHeight * scale };
-
-        // ให้จุดหมุนอยู่ตรงกลางรูป
-        Vector2 origin = { (frameWidth * scale) / 2.0f, (frameHeight * scale) / 2.0f };
-
-        // วาดระเบิด
         DrawTexturePro(tex, srcRec, destRec, origin, 0.0f, WHITE);
     }
 };
 
-// =========================================================
-// ระบบเอฟเฟคเลือด
-// =========================================================
 struct BloodEffect {
-    float x, y;
-    int type;
-    int currentFrame;
-    int frameCounter;
-    bool facingRight;
+    static constexpr int kTypeCount = 5;
+    static constexpr int kFrameDelay = 2;
+    static constexpr float kScale = 1.5f;
+
+    float x = 0.0f;
+    float y = 0.0f;
+    int type = 0;
+    int currentFrame = 0;
+    int frameCounter = 0;
+    bool facingRight = true;
 
     void Update() {
         frameCounter++;
-        if (frameCounter >= 2) {
+        if (frameCounter >= kFrameDelay) {
             frameCounter = 0;
             currentFrame++;
         }
     }
 
-    void Draw(AssetManager& assets) const {
-        int maxFrames = assets.bloodTex[type].size(); // เช็คว่าเลือด type นี้มีกี่รูป
-        if (currentFrame >= maxFrames) return;
+    void Draw(const AssetManager& assets) const {
+        if (type < 0 || type >= kTypeCount) return;
+        int maxFrames = static_cast<int>(assets.bloodTex[type].size());
+        if (currentFrame < 0 || currentFrame >= maxFrames) return;
 
-        Texture2D tex = assets.bloodTex[type][currentFrame];
-
-        Rectangle srcRec = { 0, 0, (float)tex.width, (float)tex.height };
+        const Texture2D& tex = assets.bloodTex[type][currentFrame];
+        Rectangle srcRec = { 0.0f, 0.0f, static_cast<float>(tex.width), static_cast<float>(tex.height) };
         if (!facingRight) srcRec.width = -srcRec.width;
 
-        float scale = 1.5f; // ปรับขนาดความอลังการของเลือด
-        Rectangle destRec = { x, y, tex.width * scale, tex.height * scale };
-        Vector2 origin = { (tex.width * scale) / 2.0f, (tex.height * scale) / 2.0f };
+        Rectangle destRec = { x, y, tex.width * kScale, tex.height * kScale };
+        Vector2 origin = { (tex.width * kScale) / 2.0f, (tex.height * kScale) / 2.0f };
 
         DrawTexturePro(tex, srcRec, destRec, origin, 0.0f, WHITE);
     }
