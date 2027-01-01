@@ -8,7 +8,7 @@ void Game::UpdatePlaying() {
         gameOverSoundPlayed = true;
     }
     
-    // โค้ดปุ่ม Game Over
+    // Game Over / Victory return handling
     if (!player.isAlive || player.isWinner) {
         if (IsKeyPressed(KEY_P)) currentState = GameState::MENU;
         if (!player.isAlive) {
@@ -123,13 +123,11 @@ void Game::UpdatePlaying() {
                     platforms.push_back({ -500, 500, 1000, 200 }); 
                     goal = { 0, 400, 100, 100 }; 
 
-                    // ตั้งค่าเรียกเครื่องบินกู้ภัยทันที
+                    // Spawn rescue airplane immediately
                     escapePlaneState = 1;
-                    escapePlaneX = player.x + 1500.0f; // มาจากด้านขวา
-
-                    escapePlaneY = player.y - 120.0f; // ให้บินเฉียดหัวผู้เล่นเลย
-                    
-                    escapePlaneBaseY = goal.y - 120.0f; // ระดับความสูงตอนจอดรอที่เส้นชัย
+                    escapePlaneX = player.x + 1500.0f;
+                    escapePlaneY = player.y - 120.0f;
+                    escapePlaneBaseY = goal.y - 120.0f;
                     escapePilotFrame = 0;
                     escapePilotTimer = 0;
                 }
@@ -144,28 +142,22 @@ void Game::UpdatePlaying() {
                 UpdateCrates();
                 UpdateBoss();
 
-                // =================================================================
-                // ระบบจัดการ Flying Demon
-                // =================================================================
-                
-                // 1. สมอง AI ของปีศาจบินแต่ละตัว
+                // Flying demons AI, bullet collisions, and cleanup
                 for (auto& fd : flyingDemons) {
                     fd.Update(player, bullets, assets);
                 }
 
-                // 2. ลอจิกเช็คกระสุนของผู้เล่น ยิงโดน Flying Demon
                 for (auto& fd : flyingDemons) {
                     if (fd.state != DemonState::DEAD) {
                         Rectangle fdRect = { fd.x, fd.y, fd.width, fd.height };
                         
                         for (auto& b : bullets) {
-                            // ต้องเป็นกระสุนของผู้เล่นเท่านั้น
                             if (b.active && !b.isHit && !b.isEnemyBullet) {
                                 Rectangle bulletRect = { b.x, b.y, b.width, b.height };
                                 
                                 if (CheckCollisionRecs(bulletRect, fdRect)) {
-                                    b.Hit(); // กระสุนระเบิด/แตกกระจาย
-                                    if (b.type == 1) TriggerExplosion(b.x, b.y); // ถ้าเป็น RPG ให้ระเบิดวงกว้าง
+                                    b.Hit();
+                                    if (b.type == 1) TriggerExplosion(b.x, b.y);
 
                                     fd.hp--;
                                     PlaySound(assets.hitSound);
@@ -183,7 +175,6 @@ void Game::UpdatePlaying() {
                     }
                 }
 
-                // 3. ระบบเก็บขยะ (Garbage Collector): ลบ active = false ออกจาก RAM
                 for (auto it = flyingDemons.begin(); it != flyingDemons.end(); ) {
                     if (!it->active) {
                         it = flyingDemons.erase(it);
@@ -191,14 +182,10 @@ void Game::UpdatePlaying() {
                         ++it;
                     }
                 }
-                // =================================================================
 
                 if (isPhase3Escape) {
-                    // =================================================================
-                    // ระบบเครื่องบินมารับตอนหนีบอส (Phase 3)
-                    // =================================================================
+                    // Rescue airplane update during Phase 3 escape
                     if (escapePlaneState > 0) {
-                        // อัปเดตแอนิเมชันไฟท้ายเครื่องบิน
                         planeFireTimer++;
                         if (planeFireTimer >= 4) {
                             planeFireTimer = 0;
@@ -207,34 +194,29 @@ void Game::UpdatePlaying() {
                         }
 
                         if (escapePlaneState == 1) {
-                            escapePlaneX -= 30.0f; // บินสวนทางอย่างรวดเร็ว (จากขวาไปซ้าย)
-                            if (escapePlaneX < goal.x - 300.0f) { // บินเลยเส้นชัยไปนิดนึงแล้ววนกลับมา
+                            escapePlaneX -= 30.0f;
+                            if (escapePlaneX < goal.x - 300.0f) {
                                 escapePlaneState = 2;
-                                escapePlaneX = goal.x + 100.0f; // จอดรอที่เส้นชัย
+                                escapePlaneX = goal.x + 100.0f;
                                 escapePlaneY = escapePlaneBaseY;
                             }
                         } 
                         else if (escapePlaneState >= 2) {
-                            // ลอยตัวรอ (Bobbing effect) ขึ้นลง
                             escapePlaneY = escapePlaneBaseY + (sinf(GetTime() * 8.0f) * 8.0f);
                         
                             if (escapePlaneState == 2) {
                                 escapePilotFrame = 0;
-                                // ถ้าผู้เล่นวิ่งเข้าใกล้เส้นชัย (ในระยะมองเห็น)
                                 if (player.x < escapePlaneX + 900.0f) { 
                                     escapePlaneState = 3;
                                     escapePilotTimer = 0;
                                 }
                             } 
                             else if (escapePlaneState == 3) {
-                                // เล่นแอนิเมชันชูนิ้วโป้งต้อนรับ
                                 escapePilotTimer++;
-                                if (escapePilotTimer < 40) escapePilotFrame = 1; // เปลี่ยนเป็นหน้ายิ้ม
-                                else escapePilotFrame = 2; // ชูนิ้วโป้งเยี่ยม!
+                                escapePilotFrame = (escapePilotTimer < 40) ? 1 : 2;
                             }
                         }
                     }
-                    // =================================================================
                         cameraShakeTimer = 2; 
                         if (phase3Delay > 0) phase3Delay--; 
                         else {

@@ -17,7 +17,7 @@ void Game::UpdateBoss() {
         }
     }
 
-    // Safety Trigger: Enrage mode หากบอสตกลงไปในหลุม
+    // Safety trigger: enrage if the boss falls into a pit
     if (boss.y > 750.0f && !boss.isEnraged && boss.state != BossState::DEAD) {
         boss.isEnraged = true;
         boss.velocityY = -25.0f; 
@@ -93,8 +93,8 @@ void Game::UpdateBoss() {
                 if (player.x < boss.x) player.knockbackX = -18.0f; else player.knockbackX = 18.0f;                    
 
                 if (player.hp <= 0) {
-                player.isAlive = false;
-                player.deathCause = "SLAIN BY DEMON KING";
+                    player.isAlive = false;
+                    player.deathCause = "SLAIN BY DEMON KING";
                 }
             }
         }
@@ -197,23 +197,20 @@ void Game::UpdateBoss() {
                     continue; 
                 }
 
-                // ==========================================
                 bool isDashingPhase1 = (boss.hp > boss.maxHp / 2) && (boss.stateTimer >= 240 && boss.stateTimer < 330);
 
                 if (boss.state == BossState::CLEAVE || boss.state == BossState::SUMMON || isDashingPhase1) {
                     boss.hp--;
                     PlaySound(assets.ironBodySound);
-                } 
-                else {
-                    boss.hp--; 
+                } else {
+                    boss.hp--;
                     PlaySound(assets.hitSound);
-                
+
                     if (boss.hp > 0) {
                         boss.state = BossState::TAKE_HIT;
                         boss.currentFrame = 0;
                     }
                 }
-            // ==========================================
 
                 if (boss.hp <= 0) {
                     player.score += 500;
@@ -256,10 +253,10 @@ void Game::UpdateBoss() {
         }
     }
 
-    // ระบบกำจัดขยะ (Garbage Collector): ลบซอมบี้ที่ active = false ออกจาก RAM
+    // Remove inactive enemies
     for (auto it = enemies.begin(); it != enemies.end(); ) {
         if (!it->active) {
-            it = enemies.erase(it); // ลบออกจาก Vector ถาวร
+            it = enemies.erase(it);
         } else {
             ++it;
         }

@@ -37,12 +37,12 @@ void Game::UpdateSurvival() {
             UpdateItems();
             UpdateCrates();
 
-            // เอฟเฟกต์บอสลอยกลับขึ้นฟ้าหลังจากคำรามเสร็จ
+            // Boss floats back up into the sky after roaring
             if (friendY > -600.0f) {
                 friendY -= 5.0f;
             }
 
-            // ระบบ Wave
+            // Wave system
             if (waveAnnounceTimer > 0) waveAnnounceTimer--;
 
             int aliveZombies = 0;
@@ -70,7 +70,7 @@ void Game::UpdateSurvival() {
                 waveSpawnTimer--;
                 if (waveSpawnTimer <= 0) {
                     
-                    // สั่งให้เฉพาะ Host เท่านั้นที่เสกซอมบี้เข้าฉากได้
+                    // Only the host spawns zombies
                     if (isHost) {
                         float zombieSpeed = 1.0f + (currentWave * 0.25f);
                         if (zombieSpeed > 5.0f) zombieSpeed = 5.0f; 
@@ -93,7 +93,7 @@ void Game::UpdateSurvival() {
             UpdateEnemies(); 
         }
 
-        // กล้องโหมด Survival
+        // Survival camera
         if (currentCutscene == CutsceneType::SURVIVAL_INTRO) {
             camera.zoom += (0.65f - camera.zoom) * 0.05f; 
             camera.target.x += ((GetScreenWidth() / 2.0f) - camera.target.x) * 0.08f;
@@ -143,7 +143,7 @@ void Game::DrawSurvival() {
         for (auto& item : items) item.Draw(assets);
         for (auto& e : enemies) e.Draw(assets);
         
-        // 🛠️ Optimization: หากบอสลอยสูงพ้นจอไปแล้ว ให้ข้ามการวาดรูปบอสไปเลย (โค้ดที่เพิ่งแก้ไข)
+        // Skip drawing the boss once it floats above the top of the screen
         if (isPhase3Escape && friendY > -500.0f) {
             Texture2D tex = friendRedEye ? assets.friendRedEyeTex : assets.friendTex;
             float dWidth = tex.width * friendScale;

@@ -10,11 +10,6 @@ void Game::UpdateVictory() {
     }
 }
 
-// =================================================================
-// หมวด DRAW: การวาดภาพแต่ละหน้าจอ
-// =================================================================
-
-
 void Game::DrawVictory() {
     ClearBackground(RAYWHITE);
     uiManager.DrawVictory(player);

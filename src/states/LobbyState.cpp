@@ -3,7 +3,7 @@
 
 void Game::UpdateLobby() {
     Vector2 mousePos = GetMousePosition();
-    // อัปเดตพิกัด Hitbox
+    // Hitboxes match UIManager::DrawLobby
     Rectangle hostBtn = { GetScreenWidth()/2.0f - 180, GetScreenHeight()/2.0f - 70, 360, 50 };
     Rectangle joinBtn = { GetScreenWidth()/2.0f - 180, GetScreenHeight()/2.0f, 360, 50 };
     Rectangle ipBox   = { GetScreenWidth()/2.0f - 40, GetScreenHeight()/2.0f + 75, 200, 40 };
@@ -46,7 +46,7 @@ void Game::DrawLobby() {
     ClearBackground(RAYWHITE);
     Rectangle bgSrc = { 0, 0, (float)assets.bgTex.width, (float)assets.bgTex.height };
     Rectangle bgDest = { 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() };
-    DrawTexturePro(assets.bgTex, bgSrc, bgDest, {0, 0}, 0.0f, Fade(WHITE, 0.5f)); // พื้นหลังจางๆ
+    DrawTexturePro(assets.bgTex, bgSrc, bgDest, {0, 0}, 0.0f, Fade(WHITE, 0.5f));
 
     uiManager.DrawLobby(joinIp, typingIp);
 }
